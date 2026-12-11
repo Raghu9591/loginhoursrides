@@ -5,35 +5,44 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Complete Daily Goals, Earn Guaranteed | Rapido Captain</title>
 <style>
-  :root { --yellow:#FFD60A; --yellow-dark:#E6BE00; --black:#0B0B0F; --ink:#1A1A22; --muted:#6B6B78; --radius:18px; }
+  :root { --yellow:#FFD60A; --yellow-dark:#E6BE00; --black:#0B0B0F; --ink:#1A1A22; --muted:#6B6B78; }
   * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:#F5F5F7; color:var(--ink); padding-bottom:96px; }
+  html { background:#EFF6FF; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari",Helvetica,Arial,sans-serif; background:linear-gradient(180deg,#DBEAFE 0%,#EFF6FF 60%,#FFFFFF 100%); min-height:100vh; color:var(--ink); }
   #mg-slot { display:none; }
 
-  .header { background:#fff; padding:22px 16px 14px; display:flex; flex-direction:column; align-items:center; gap:6px; }
-  .header img { width:150px; height:auto; display:block; }
-  .city-pill { font-size:12px; font-weight:700; background:var(--black); color:var(--yellow); padding:4px 12px; border-radius:999px; }
+  /* Header: logo on a white pill over a dark bar, language dropdown below */
+  .top { background:linear-gradient(135deg,#0B0B0F 0%,#1B1B26 100%); padding:8px 12px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:6px; }
+  .top img { height:56px; width:auto; background:#fff; padding:6px 20px; border-radius:999px; box-shadow:0 4px 12px rgba(0,0,0,.35); }
+  .lang-sel { font-size:14px; font-weight:700; padding:7px 14px; border-radius:10px; border:none; background:#fff; color:var(--black); }
 
-  .hero { background:linear-gradient(170deg,#1B1B26 0%,var(--black) 75%); color:#fff; text-align:center; padding:22px 18px 28px; }
-  .hero h1 { font-size:clamp(26px,8vw,36px); font-weight:900; line-height:1.05; text-transform:uppercase; }
-  .hero h1 span { color:var(--yellow); }
-  .hero .sub { margin-top:8px; font-size:15px; color:#D7D7E0; }
-
-  section { padding:22px 16px; max-width:560px; margin:0 auto; }
-  h2 { font-size:18px; font-weight:900; text-transform:uppercase; margin-bottom:12px; display:flex; align-items:center; gap:8px; }
-  h2::before { content:""; width:5px; height:18px; background:var(--yellow); border-radius:3px; }
-
-  .video-wrap { border-radius:var(--radius); overflow:hidden; background:#000; aspect-ratio:9/16; max-width:300px; margin:0 auto; box-shadow:0 10px 26px rgba(0,0,0,.2); }
-  .video-wrap { position:relative; }
-  .video-wrap video { width:100%; height:100%; object-fit:cover; display:block; }
-  .play-btn { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:72px; height:72px; border-radius:50%; border:none; background:var(--yellow); color:var(--black); font-size:30px; padding-left:6px; box-shadow:0 6px 18px rgba(0,0,0,.4); cursor:pointer; }
+  /* First fold: full video frame + big down arrow */
+  .fold { display:flex; flex-direction:column; align-items:center; padding:10px 10px 0; }
+  .video-wrap { position:relative; height:calc(100vh - 205px); height:calc(100dvh - 205px); aspect-ratio:9/16; border-radius:18px; overflow:hidden; background:#000; box-shadow:0 10px 26px rgba(0,0,0,.2); }
+  .video-wrap video { width:100%; height:100%; object-fit:contain; display:block; }
+  .video-wrap video::-webkit-media-controls-overlay-play-button { display:none !important; }
+  .video-wrap video::-webkit-media-controls-start-playback-button { display:none !important; }
+  .play-btn { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:72px; height:72px; border-radius:50%; border:none; background:var(--yellow); display:flex; align-items:center; justify-content:center; box-shadow:0 6px 18px rgba(0,0,0,.4); cursor:pointer; }
+  .play-btn svg { display:block; margin-left:5px; }
   .play-btn.hidden { display:none; }
 
-  .tiers { background:#fff; border-radius:var(--radius); overflow:hidden; box-shadow:0 6px 18px rgba(0,0,0,.08); }
-  .tier-head,.tier-row { display:grid; grid-template-columns:1fr 1fr 1.25fr; align-items:center; padding:14px 12px; gap:6px; }
+  .down { display:flex; flex-direction:column; align-items:center; gap:6px; margin-top:6px; text-decoration:none; color:#0B0B0F; }
+  .down .arrow { width:72px; height:72px; border-radius:50%; background:var(--yellow); border:4px solid #fff; display:flex; align-items:center; justify-content:center; font-size:38px; font-weight:900; box-shadow:0 8px 18px rgba(0,0,0,.3); animation:pulse 1.6s ease-out infinite; }
+  .down .label { font-size:14px; font-weight:900; letter-spacing:.6px; text-transform:uppercase; background:#0B0B0F; color:var(--yellow); padding:6px 14px; border-radius:999px; }
+  @keyframes pulse { 0% { box-shadow:0 0 0 0 rgba(255,214,10,.7), 0 8px 18px rgba(0,0,0,.3); } 70% { box-shadow:0 0 0 18px rgba(255,214,10,0), 0 8px 18px rgba(0,0,0,.3); } 100% { box-shadow:0 0 0 0 rgba(255,214,10,0), 0 8px 18px rgba(0,0,0,.3); } }
+
+  /* Details below the fold */
+  .details { max-width:560px; margin:0 auto; padding:10px 14px 0; scroll-margin-top:8px; }
+  .rules { list-style:none; display:grid; gap:8px; margin-bottom:12px; }
+  .rules li { background:#fff; border-left:5px solid var(--yellow); border-radius:12px; padding:10px 12px; font-size:15px; font-weight:700; }
+  .clusters { display:block; width:100%; max-width:420px; height:auto; margin:0 auto 14px; border-radius:14px; }
+  h2 { font-size:18px; font-weight:900; text-transform:uppercase; margin-bottom:10px; display:flex; align-items:center; gap:8px; }
+  h2::before { content:""; width:5px; height:18px; background:var(--yellow); border-radius:3px; }
+
+  .tiers { background:#fff; border-radius:16px; overflow:hidden; box-shadow:0 6px 18px rgba(0,0,0,.08); }
+  .tier-head,.tier-row { display:grid; grid-template-columns:1fr 1fr 1.25fr; align-items:center; padding:12px 12px; gap:6px; }
   .tier-head { background:var(--black); color:var(--yellow); font-size:11px; font-weight:800; text-transform:uppercase; }
   .tier-row { border-top:1px solid #ECECF1; }
-  .tier-row:nth-child(even) { background:#FAFAFC; }
   .tier-row.best { background:#FFF8CC; }
   .tier-row .orders { font-size:17px; font-weight:800; }
   .tier-row .hrs { font-size:15px; font-weight:700; color:var(--muted); }
@@ -41,91 +50,124 @@
   .tier-row .amt::before { content:"₹"; font-size:16px; margin-right:2px; }
   .tag { display:inline-block; font-size:9px; font-weight:800; background:var(--black); color:var(--yellow); padding:2px 5px; border-radius:4px; margin-top:3px; }
 
-  .guarantee { background:#fff; border:2px dashed var(--yellow-dark); border-radius:var(--radius); padding:14px 16px; font-size:15px; text-align:center; }
+  .guarantee { max-width:560px; margin:12px auto 0; background:#fff; border:2px dashed var(--yellow-dark); border-radius:16px; padding:10px 12px; font-size:14px; text-align:center; }
   .guarantee strong { background:var(--yellow); padding:0 4px; }
 
-  .notes { background:var(--black); color:#fff; border-radius:var(--radius); padding:14px 16px; font-size:14px; text-align:center; }
+  .notes { max-width:560px; margin:12px auto 0; background:var(--black); color:#fff; border-radius:16px; padding:10px 12px; font-size:13px; text-align:center; }
   .notes b { color:var(--yellow); }
 
-  .sticky-cta { position:fixed; left:0; right:0; bottom:0; z-index:10; background:#fff; padding:12px 16px calc(12px + env(safe-area-inset-bottom)); box-shadow:0 -8px 24px rgba(0,0,0,.12); }
+  .cta { max-width:560px; margin:14px auto 0; padding:0 14px 24px; }
   .btn { display:block; text-align:center; text-decoration:none; background:var(--yellow); color:var(--black); font-weight:900; font-size:18px; padding:16px; border-radius:14px; box-shadow:0 6px 0 var(--yellow-dark); }
   .btn:active { transform:translateY(3px); box-shadow:0 3px 0 var(--yellow-dark); }
-
-  @media (min-width:720px) {
-    body { padding-bottom:0; }
-    .sticky-cta { position:sticky; bottom:16px; max-width:560px; margin:0 auto 24px; border-radius:18px; }
-  }
 </style>
 </head>
 <body>
 <div id="mg-slot"></div>
 
-<header class="header">
+<header class="top">
   <img src="https://d1qu3jpdhlfovf.cloudfront.net/1469694336/assets/b200d6e0adde4ddebe53aea3589872fb.png" onerror="this.onerror=null;this.src='captain_logo.png';" alt="Rapido Captain">
+  <select id="langSel" class="lang-sel" aria-label="Language"></select>
 </header>
 
-<div class="hero">
-  <h1>Complete <span>daily goals</span></h1>
-  <p class="sub">Hit your orders and login hours to earn guaranteed.</p>
-</div>
-
-<section>
+<section class="fold">
   <div class="video-wrap">
-    <video id="vid" src="ride_login_video.mp4" poster="ride_login_thumb.jpg" playsinline controls preload="metadata"></video>
-    <button class="play-btn" id="playBtn" aria-label="Play video">&#9654;</button>
+    <video id="vid" src="login_ride_hours_english.mp4" poster="ride_login_thumb.jpg" playsinline controls preload="metadata"></video>
+    <button class="play-btn" id="playBtn" aria-label="Play video"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#0B0B0F"/></svg></button>
   </div>
+  <a class="down" href="#details" id="downBtn"><span class="arrow">&#8595;</span><span class="label" id="scrollTxt"></span></a>
 </section>
 
-<section>
-  <h2>Goals &amp; rewards</h2>
+<section class="details" id="details">
+  <ul class="rules"><li id="rule1"></li><li id="rule2"></li></ul>
+  <img class="clusters" src="top_clusters.png" alt="Top clusters: Railway Station, Bus Stand, Top Colleges">
+  <h2 id="tierH2"></h2>
   <div class="tiers" id="tiers">
-    <div class="tier-head"><div>Orders</div><div>Login time</div><div style="text-align:right">Guaranteed</div></div>
+    <div class="tier-head"><div id="colOrders"></div><div id="colHours"></div><div id="colAmt" style="text-align:end"></div></div>
   </div>
 </section>
 
-<section>
-  <div class="guarantee">If your earnings are less than the guaranteed amount, <strong>Rapido will pay the difference.</strong></div>
+<section style="max-width:560px;margin:0 auto;padding:0 14px;">
+  <div class="guarantee"><span id="g1"></span> <strong id="g2"></strong></div>
 </section>
 
-<section>
-  <div class="notes">Stay online <b>8:00 AM – 9:00 PM</b> · Fake rides are not counted</div>
+<section style="max-width:560px;margin:0 auto;padding:0 14px;">
+  <div class="notes" id="notes"></div>
 </section>
 
-<div class="sticky-cta">
-  <a class="btn" id="ctaBtn" href="#">Go Online &amp; Start Earning</a>
+<div class="cta">
+  <a class="btn" id="ctaBtn" href="#"></a>
 </div>
 
 <script>
 const CONFIG = {
-  // Orders + login-time tiers
   tiers: [
     { orders: 5, hours: 5, amount: 350, best: true },
     { orders: 6, hours: 8, amount: 400 },
     { orders: 8, hours: 8, amount: 500 }
   ],
-  // Fill per city: key = ?city= value, label = shown on page, mgTag = MG tag snippet
-  cities: {
-    // mumbai: { label: "Mumbai", mgTag: "" },
-  },
-  defaultCity: "default",
+  // Video per language: English file for English, Hindi file for Hindi
+  videos: { en: "login_ride_hours_english.mp4", hi: "ride_login_video.mp4" },
   ctaUrl: "https://rapido-captain.onelink.me/cpM4/x33b3ryv",
+  mgTag: "",
   globalMgTag: ""
 };
 
-(function () {
-  const key = (new URLSearchParams(location.search).get("city") || CONFIG.defaultCity).toLowerCase();
-  const city = CONFIG.cities[key] || { label: "Your city", mgTag: "" };
+const I18N = {
+  en: { dir:"ltr", rule1:"Be available in core areas", rule2:"Accept all rides", scroll:"Tap for more details", h2:"Goals & rewards", colOrders:"Orders", colHours:"Login time", colAmt:"Guaranteed", popular:"POPULAR", hrs:"Hours", g1:"If your earnings are less than the guaranteed amount,", g2:"Rapido will pay the difference.", notes:"Stay online <b>8:00 AM – 9:00 PM</b> · Fake rides are not counted", cta:"Go Online & Start Earning" },
+  hi: { dir:"ltr", rule1:"मुख्य इलाकों में उपलब्ध रहें", rule2:"सभी राइड्स स्वीकार करें", scroll:"विवरण के लिए टैप करें", h2:"लक्ष्य और इनाम", colOrders:"ऑर्डर", colHours:"लॉगिन समय", colAmt:"गारंटीड", popular:"लोकप्रिय", hrs:"घंटे", g1:"अगर आपकी कमाई गारंटीड राशि से कम है, तो", g2:"Rapido अंतर की राशि देगा।", notes:"सुबह 8:00 से रात 9:00 तक ऑनलाइन रहें · फेक राइड्स गिनी नहीं जाएंगी", cta:"ऑनलाइन जाएं और कमाई शुरू करें" }
+};
 
-  const table = document.getElementById("tiers");
-  CONFIG.tiers.forEach(t => {
-    const row = document.createElement("div");
-    row.className = "tier-row" + (t.best ? " best" : "");
-    row.innerHTML =
-      '<div class="orders">' + t.orders + ' Orders' + (t.best ? '<br><span class="tag">POPULAR</span>' : '') + '</div>' +
-      '<div class="hrs">' + t.hours + ' Hours</div>' +
-      '<div class="amt">' + t.amount + '</div>';
-    table.appendChild(row);
-  });
+// Always open at the top (the video), not a saved scroll spot
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+window.scrollTo(0, 0);
+
+(function () {
+  const params = new URLSearchParams(location.search);
+  const initial = I18N[params.get("lang")] ? params.get("lang") : "en";
+  const NAMES = { en: "English", hi: "हिन्दी" };
+  const sel = document.getElementById("langSel");
+  sel.innerHTML = Object.keys(NAMES).map(c => '<option value="' + c + '">' + NAMES[c] + '</option>').join("");
+
+  function applyLang(lang) {
+    const T = I18N[lang];
+    document.documentElement.lang = lang;
+    document.documentElement.dir = T.dir;
+    sel.value = lang;
+    ["rule1","rule2","scrollTxt","tierH2","colOrders","colHours","colAmt","g1","g2","notes","ctaBtn"].forEach(id => {
+      const el = document.getElementById(id);
+      if (id === "scrollTxt") el.textContent = T.scroll;
+      else if (id === "tierH2") el.textContent = T.h2;
+      else if (id === "notes") el.innerHTML = T.notes;
+      else if (id === "ctaBtn") el.textContent = T.cta;
+      else el.textContent = T[id];
+    });
+
+    // Tier rows, rebuilt in the chosen language
+    const table = document.getElementById("tiers");
+    table.querySelectorAll(".tier-row").forEach(r => r.remove());
+    CONFIG.tiers.forEach(t => {
+      const row = document.createElement("div");
+      row.className = "tier-row" + (t.best ? " best" : "");
+      row.innerHTML =
+        '<div class="orders">' + t.orders + ' ' + T.colOrders + (t.best ? '<br><span class="tag">' + T.popular + '</span>' : '') + '</div>' +
+        '<div class="hrs">' + t.hours + ' ' + T.hrs + '</div>' +
+        '<div class="amt">' + t.amount + '</div>';
+      table.appendChild(row);
+    });
+
+    // Video: English file for English, Hindi file for Hindi
+    const vidEl = document.getElementById("vid");
+    const wanted = CONFIG.videos[lang] || CONFIG.videos.en;
+    if (vidEl.getAttribute("src") !== wanted) {
+      vidEl.setAttribute("src", wanted);
+      vidEl.load();
+      document.getElementById("playBtn").classList.remove("hidden");
+    }
+  }
+
+  sel.addEventListener("change", () => applyLang(sel.value));
+  applyLang(initial);
 
   document.getElementById("ctaBtn").href = CONFIG.ctaUrl;
 
@@ -136,8 +178,65 @@ const CONFIG = {
   vid.addEventListener("pause", () => playBtn.classList.remove("hidden"));
   vid.addEventListener("ended", () => playBtn.classList.remove("hidden"));
 
-  const tagHtml = [CONFIG.globalMgTag, city.mgTag].filter(Boolean).join("\n");
+  const tagHtml = [CONFIG.globalMgTag, CONFIG.mgTag].filter(Boolean).join("\n");
   if (tagHtml) document.getElementById("mg-slot").appendChild(document.createRange().createContextualFragment(tagHtml));
+})();
+</script>
+
+<script>
+/* ---- Tracking ---- */
+const ANALYTICS = { endpoint: "https://script.google.com/macros/s/AKfycbxQ9_iW-rZK2NI6JalaMRPYMi5ncCpDslmIFxbJARtR67CEmxQ5imTMs_bC_Cw0BP27AQ/exec", pageId: "ride_login_en" };
+(function () {
+  if (!ANALYTICS.endpoint || ANALYTICS.endpoint.indexOf("PASTE_") === 0) return;
+
+  // Anonymous ids only: no name or other personal data
+  function getId(store, key) {
+    try {
+      let id = store.getItem(key);
+      if (!id) { id = Math.random().toString(36).slice(2) + Date.now().toString(36); store.setItem(key, id); }
+      return id;
+    } catch (e) { return "anon"; }
+  }
+  const visitorId = getId(localStorage, "rc_visitor");
+  const sessionId = getId(sessionStorage, "rc_session");
+  const city = (new URLSearchParams(location.search).get("city") || "unknown").toLowerCase();
+
+  function send(event, value) {
+    const payload = JSON.stringify({
+      page_id: ANALYTICS.pageId, event: event, value: value === undefined ? "" : value,
+      visitor_id: visitorId, session_id: sessionId, city: city,
+      lang: document.documentElement.lang, referrer: document.referrer, page_url: location.href,
+      user_agent: navigator.userAgent, screen: window.innerWidth + "x" + window.innerHeight
+    });
+    if (navigator.sendBeacon) {
+      navigator.sendBeacon(ANALYTICS.endpoint, new Blob([payload], { type: "text/plain" }));
+    } else {
+      fetch(ANALYTICS.endpoint, { method: "POST", mode: "no-cors", body: payload, keepalive: true });
+    }
+  }
+
+  send("page_view");
+
+  const vid = document.getElementById("vid");
+  let plays = 0, maxWatched = 0, sentLeave = false;
+  vid.addEventListener("play", () => { plays++; send("video_play", plays); });
+  vid.addEventListener("ended", () => send("video_complete", 1));
+  vid.addEventListener("timeupdate", () => { if (vid.currentTime > maxWatched) maxWatched = vid.currentTime; });
+
+  document.getElementById("ctaBtn").addEventListener("click", () => send("cta_click", 1));
+  document.getElementById("langSel").addEventListener("change", e => send("lang_change", e.target.value));
+  document.getElementById("downBtn").addEventListener("click", () => send("scroll_to_details", 1));
+
+  // Time on page and video seconds, sent once when the visitor leaves or hides the page
+  const start = Date.now();
+  function leave() {
+    if (sentLeave) return;
+    sentLeave = true;
+    send("time_on_page", Math.round((Date.now() - start) / 1000));
+    send("video_seconds_watched", Math.round(maxWatched));
+  }
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") leave(); else sentLeave = false; });
+  window.addEventListener("pagehide", leave);
 })();
 </script>
 </body>
